@@ -86,7 +86,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Generator
 
 from harness import ROOT, SCRIPTS, check, exit_status
 
@@ -445,7 +445,7 @@ with tempfile.TemporaryDirectory() as tmp:
 # only thing standing between a running game and a forced stop without a
 # world save, so the wire bytes and the podman verb sequence are pinned here.
 @contextlib.contextmanager
-def start_fake_telnet(output: Path) -> Iterator[str]:
+def start_fake_telnet(output: Path) -> Generator[str]:
     """Run fake-telnet-server.py on an ephemeral port, yielding the port.
 
     The process is reaped and its stdout pipe closed on every exit from the

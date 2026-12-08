@@ -48,7 +48,7 @@ jobs:
 
       - name: Lint shell + Python + workflow YAML + Containerfile (make lint)
         # make lint owns every check (bash -n, shellcheck, reference
-        # integrity, ruff rules/format, mypy strict, yamllint, Containerfile
+        # integrity, ruff rules/format, ty check, yamllint, Containerfile
         # structure); running it here instead of inlining keeps CI from
         # drifting from dev.
         run: make lint

@@ -5,7 +5,7 @@ SHELL := /bin/bash
 # Every shell script CI lints: one owner of the list so a new script is
 # covered by bash -n, shellcheck, and the reference check automatically.
 SCRIPTS := entrypoint.sh start.sh stop.sh $(sort $(wildcard scripts/*.sh))
-# Python helpers + CI YAML get the same treatment (ruff, mypy, yamllint);
+# Python helpers + CI YAML get the same treatment (ruff, ty, yamllint);
 # their configuration lives in pyproject.toml / .yamllint.yaml.
 PY := $(sort $(wildcard scripts/*.py))
 # The yamllint config itself is YAML; a broken config must fail lint, not
@@ -43,7 +43,7 @@ help:
 	@echo 'make venv                  the pinned analyzer venv (.venv), nothing else'
 	@echo 'make test                   every suite: the two bash ones, then scripts/test_*.py'
 	@echo 'make test-one SUITE=<name>  one suite, e.g. SUITE=test_run_sh.py (test_lib_env.sh works too)'
-	@echo 'make lint                   bash -n, shellcheck, script references, ruff, mypy, yamllint, Containerfile'
+	@echo 'make lint                   bash -n, shellcheck, script references, ruff, ty, yamllint, Containerfile'
 	@echo 'make format                 rewrite the Python in place: ruff format, then ruff check --fix'
 	@echo 'make check                  lint then test: everything .github/workflows/ci.yml runs'
 	@echo 'make sbom                   CycloneDX inventory of the pinned analyzer closure (dist/sbom.cdx.json)'
@@ -101,7 +101,7 @@ lint: $(PYBIN)/ruff
 	set -euo pipefail; \
 	$(PYBIN)/ruff format --check $(PY) && echo "ruff format OK"
 	set -euo pipefail; \
-	$(PYBIN)/mypy && echo "mypy strict OK"
+	$(PYBIN)/ty check && echo "ty check OK"
 	set -euo pipefail; \
 	$(PYBIN)/yamllint $(YAML) && echo "yamllint OK"
 	# Containerfile structure: entrypoint.sh sources lib-env.sh from the exact

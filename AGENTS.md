@@ -19,7 +19,7 @@ Workspace root guide: [`hordeforge/.github` AGENTS.md](https://github.com/hordef
 | Deploy + container lifecycle + ops scripts | `scripts/deploy.sh` (`--restart`), `scripts/update_mods.sh`, `scripts/run.sh`, `scripts/perf.sh`; shared `.env`/telnet lib: `scripts/lib-env.sh` |
 | Enabled tweaks + bot options doc | `MODS.md` |
 | CI workflow + tests and helpers | `.github/workflows/ci.yml`, `.github/dependabot.yml`, `uv.lock`, `Makefile`, `scripts/test_lib_env.sh`, `scripts/fake-telnet-server.py`, `scripts/check-config-xml.py`, `scripts/coverage_badge.py`, `scripts/harness.py` (shared check reporter and sandbox PATH builder for every `test_*.py` suite), `scripts/test_coverage_badge.py`, `scripts/test_check_config_xml.py`, `scripts/test_config_templates.py`, `scripts/test_deploy_sh.py`, `scripts/test_entrypoint_boot.py`, `scripts/test_systemd_unit.py`, `scripts/test_containerfile.py`, `scripts/test_run_sh.py`, `scripts/test_perf_sh.py`, `scripts/test_stage_mods.py`, `scripts/test_makefile.py`, `scripts/test_fuzz_xml.py` (seeded fuzz harness for the XML config parsers; `test_*` so the gate runs it, invariants asserted, not crash-only), `scripts/test_fuzz_env.sh` (the same for the `.env` loader and the value/port/switch rules in `lib-env.sh`; bash, so it is named in `make test` beside `scripts/test_lib_env.sh`), `scripts/check_release_gate.sh` + `scripts/test_release_gate.py` (the release tag gate and the suite that runs the real script) |
-| Static analysis config (ruff + ruff format, mypy strict, yamllint) | `pyproject.toml`, `.yamllint.yaml` (enforced via `make lint` locally and in CI, versions pinned in the `dev` group of `pyproject.toml`, locked in `uv.lock`) |
+| Static analysis config (ruff + ruff format, ty check, yamllint) | `pyproject.toml`, `.yamllint.yaml` (enforced via `make lint` locally and in CI, versions pinned in the `dev` group of `pyproject.toml`, locked in `uv.lock`) |
 | Dependency inventory (CycloneDX 1.6) of the pinned closure | `scripts/sbom.py` (`make sbom` -> `dist/sbom.cdx.json`, git-ignored and generated, never committed), `scripts/test_sbom.py`; the release workflow records it in the run summary per tag. Pins, markers and sha256 hashes come from `uv.lock`, licenses from the installed venv METADATA, and the document carries no timestamp so the same lock regenerates it byte for byte |
 | Contributor path (setup, single-suite loop, PR rules) | `README.md` "Development", `CONTRIBUTING.md` (`make help`, `make check`, `make test-one SUITE=<name>`, `make format`) |
 | Threat model (entry points, boundaries, controls, ranked gaps) | `docs/THREAT_MODEL.md` |
@@ -128,3 +128,7 @@ must be self-contained), then restart the container.
 
 Game internals RE lives in `../7dtd-engine-research/`, never here. This project only
 deploys the stock dedicated server and the reviewed sibling mods.
+
+## Python type checking
+
+Use `ty` for local Python type checking. Run `uvx ty check` on the relevant paths from the project root, or `uv run ty check` if the project already pins `ty`.
