@@ -69,7 +69,7 @@ Each failed check prints a FAIL line; the process exits nonzero if any failed.
 from __future__ import annotations
 
 import contextlib
-import datetime
+import datetime as dt
 import fcntl
 import io
 import os
@@ -108,10 +108,10 @@ def stub_invocations(log: Path) -> list[list[bytes]]:
     return [rec.split(b"\0") for rec in log.read_bytes().split(b"\0\0") if rec]
 
 
-def parse_backup_stamp(name: str) -> datetime.datetime | None:
+def parse_backup_stamp(name: str) -> dt.datetime | None:
     """An archive name's stamp as UTC, or None when the name is not one."""
     with contextlib.suppress(ValueError):
-        return datetime.datetime.strptime(name, "%Y%m%d-%H%M%S").replace(tzinfo=datetime.UTC)
+        return dt.datetime.strptime(name, "%Y%m%d-%H%M%S").replace(tzinfo=dt.UTC)
     return None
 
 
@@ -688,7 +688,7 @@ with tempfile.TemporaryDirectory() as tmp:
     install_podman_stub(tmpdir, PODMAN_STUB)
     (tmpdir / "data" / "userdata" / "Saves" / "region").mkdir(parents=True)
     (tmpdir / "data" / "userdata" / "Saves" / "region" / "r.0.0.region").write_bytes(b"chunkdata")
-    before = datetime.datetime.now(datetime.UTC)
+    before = dt.datetime.now(dt.UTC)
     env = stub_env(tmpdir, TZ="Europe/Warsaw")
     proc = subprocess.run(
         [str(tmpdir / "scripts" / "run.sh"), "backup"],

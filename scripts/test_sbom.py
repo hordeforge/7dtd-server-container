@@ -219,15 +219,6 @@ with tempfile.TemporaryDirectory() as tmp:
         ),
     )
 
-    # The package reached only through a marked edge, and the two licenses
-    # only the older metadata forms carry.
-    librt = component(doc, "librt")
-    check(
-        "a package reached through a marked edge carries that marker",
-        {p["name"] for p in librt["properties"]} == {"hordeforge:pip:marker"}
-        and librt["properties"][0]["value"] == "platform_python_implementation != 'PyPy'"
-        and all(len(h["content"]) == 64 for h in librt["hashes"]),
-    )
     check(
         "a classifier-only license resolves to its SPDX id",
         component(doc, "pathspec")["licenses"] == [{"license": {"id": "MPL-2.0"}}],
@@ -289,7 +280,9 @@ with tempfile.TemporaryDirectory() as tmp:
             "the component name, license and marker survive the render verbatim",
             uni_comp["name"] == "spätzle"
             and uni_comp["licenses"] == [{"license": {"id": "Café Proprietary"}}]
-            and uni_comp["properties"][0]["value"] == "python_version < '3.11' <café>",
+            and uni_comp["properties"]
+            == [{"name": "hordeforge:pip:marker", "value": "python_version < '3.11' <café>"}]
+            and uni_comp["hashes"] == [{"alg": "SHA-256", "content": "0" * 64}],
         )
         check("the document is written as UTF-8", uni_bytes.decode("utf-8") == uni_text)
         result = run(uni_root)
