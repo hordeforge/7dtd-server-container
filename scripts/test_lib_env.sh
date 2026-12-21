@@ -241,11 +241,11 @@ load_env_file "$tmp/supplies.env" 2>/dev/null
 unset TELNET_PORT
 for absent in "" "#comment" "export STEAMCMD_ONLY=0" "NOEQUALS" "1BAD=x" "  TELNET_PORT=9000"; do
   printf '%s\n' "$absent" > "$tmp/absent.env"
-  if env_file_keys "$tmp/absent.env" | grep -Fxq TELNET_PORT; then
+  if grep -Fxq TELNET_PORT < <(env_file_keys "$tmp/absent.env"); then
     echo "FAIL: env_file_keys credited a line the loader skips: '$absent'" >&2; exit 1
   fi
 done
-if env_file_keys "$tmp/no-such-file.env" | grep -Fxq TELNET_PORT; then
+if grep -Fxq TELNET_PORT < <(env_file_keys "$tmp/no-such-file.env"); then
   echo "FAIL: env_file_keys claimed a missing file supplied a value" >&2; exit 1
 fi
 # is_env_key is the single shape test behind all three readers, so it must
@@ -444,7 +444,7 @@ in_locale() { # locale command...; runs the command under that locale only
 }
 UTF8_LOCALE=""
 for candidate in en_US.UTF-8 en_US.utf8 C.UTF-8 C.utf8; do
-  if locale -a | grep -qiFx "$candidate"; then
+  if grep -qiFx "$candidate" < <(locale -a); then
     UTF8_LOCALE="$candidate"
     break
   fi

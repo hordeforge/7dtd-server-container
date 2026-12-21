@@ -12,6 +12,22 @@ releases never got one.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-21
+
+The supported game line moves to V3.5.0 build b16: Steam app 294420, depot
+294422, buildid 27247313, depot manifest 6598697385532241772. The
+`Assembly-CSharp.dll` in that depot is 11809792 bytes, sha256
+`1c29d6724fb11d904658e9b3a866243f160f1810b9e2a4d4d861612a48fe667a`. The
+stock `serverconfig.xml` in b16 is byte-identical to the b10 file (same size
+and SHA-256), so the committed template needs no change and the config schema
+and documented keys are unchanged.
+
+- State the V3.5.0 line in `README.md`, `AGENTS.md` and the `Containerfile`
+  header, and record the build and manifest in the version-pin rule.
+- V3.5.0 adds a trailing `instigatorItemName` string to
+  `NetPackageAddRemoveBuff`, so a V3.4.0 b10 client cannot join a V3.5.0 b16
+  server. The save format is unchanged; existing worlds load.
+
 ## [2.1.0] - 2026-11-05
 
 The supported game line moves to V3.4.0 build b10: Steam app 294420, depot
