@@ -12,6 +12,10 @@ releases never got one.
 
 ## [Unreleased]
 
+### Changed
+
+- CI installs uv 0.14.0 (was 0.12.14).
+
 ## [2.2.0] - 2026-12-21
 
 The supported game line moves to V3.5.0 build b16: Steam app 294420, depot
