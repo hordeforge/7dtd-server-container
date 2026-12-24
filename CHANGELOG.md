@@ -15,6 +15,8 @@ releases never got one.
 ### Changed
 
 - CI installs uv 0.14.0 (was 0.12.14).
+- `make lint` type checks with `uv check`, which runs the pinned ty. It needs
+  uv 0.14.0 or newer.
 
 ## [2.2.0] - 2026-12-21
 

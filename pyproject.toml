@@ -31,6 +31,8 @@ dev = [
 ]
 
 [tool.uv]
+# `make` type checks with `uv check`, which older releases do not have.
+required-version = ">=0.14.0"
 package = false
 
 [tool.ruff]
