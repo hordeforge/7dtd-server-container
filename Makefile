@@ -101,7 +101,7 @@ lint: $(PYBIN)/ruff
 	set -euo pipefail; \
 	$(PYBIN)/ruff format --check $(PY) && echo "ruff format OK"
 	set -euo pipefail; \
-	$(PYBIN)/ty check && echo "ty check OK"
+	uv check --locked --preview-features check-command --python $(PYVER) && echo "uv check OK"
 	set -euo pipefail; \
 	$(PYBIN)/yamllint $(YAML) && echo "yamllint OK"
 	# Containerfile structure: entrypoint.sh sources lib-env.sh from the exact
